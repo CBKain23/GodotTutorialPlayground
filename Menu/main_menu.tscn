@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://dfwjyyy2lj3y4"]
+
+[ext_resource type="Script" uid="uid://bywkgekogo0lj" path="res://Scripts/Menu/main_menu.gd" id="1_ci1se"]
+[ext_resource type="Texture2D" uid="uid://ddhbb1tyeix6u" path="res://Assets/Images/Heart.png" id="1_sla5p"]
+[ext_resource type="PackedScene" uid="uid://d15k7rppbq20s" path="res://Levels/level_test.tscn" id="2_dtkyu"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_nfnr1"]
+font_size = 87
+outline_size = 11
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 0
+shadow_color = Color(0, 0, 0, 0.7137255)
+shadow_offset = Vector2(5.335, 4.98)
+
+[node name="MainMenu" type="CanvasLayer" unique_id=1096828063]
+script = ExtResource("1_ci1se")
+level = ExtResource("2_dtkyu")
+
+[node name="TitleTextBackground" type="ColorRect" parent="." unique_id=1479373828]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -550.0
+offset_top = -436.0
+offset_right = 530.0
+offset_bottom = -292.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.2159017, 0.21590173, 0.2159017, 1)
+metadata/_edit_group_ = true
+
+[node name="TitleText" type="Label" parent="TitleTextBackground" unique_id=1920849758]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -500.0
+offset_top = -68.5
+offset_right = 520.0
+offset_bottom = 50.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Playground Game Demo"
+label_settings = SubResource("LabelSettings_nfnr1")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StartGameButton" type="Button" parent="." unique_id=542475088]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -214.0
+offset_top = -68.0
+offset_right = 144.0
+offset_bottom = 68.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 40
+text = "Start Game"
+icon = ExtResource("1_sla5p")
+
+[node name="ExitGameButton" type="Button" parent="." unique_id=1078010670]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -214.0
+offset_top = 164.0
+offset_right = 146.0
+offset_bottom = 300.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 40
+text = "Exit Game
+"
+
+[connection signal="pressed" from="StartGameButton" to="." method="_on_start_game_button_pressed"]
+[connection signal="pressed" from="ExitGameButton" to="." method="_on_exit_game_button_pressed"]

@@ -10,7 +10,6 @@ var playerHealth: int = 5
 
 var globalGravity: float = 600
 
-
 func game_over():
 	get_tree().reload_current_scene()
 

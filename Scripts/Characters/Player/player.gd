@@ -12,8 +12,6 @@ signal OnUpdateScore(score: int)
 ##How much the player will slow down whenever they're not accelerating.
 @export var braking: float = 10.0
 
-@export var gravity: float = 600.0
-
 @export var jump_force: float = 500.0
 
 var double_jump_force: float = jump_force * 0.8
@@ -22,7 +20,7 @@ var double_jump_limit: int = 1
 
 var jump_count: int = 0
 
-var health: int = GameManager.playerHealth
+@export var health: int = 5
 
 var move_input: float
 
@@ -32,22 +30,11 @@ var move_input: float
 
 
 func _process(delta: float) -> void:
-	if velocity.x != 0:
-		sprite.flip_h = velocity.x < 0
-	
 	manage_animation()
 
-
 func _physics_process(delta: float) -> void:
-	move_input = Input.get_axis("move_left", "move_right")
-
-	if move_input != 0:
-		velocity.x = lerp(velocity.x, (move_input * move_speed), (acceleration * delta))
-	else:
-		velocity.x = lerp(velocity.x, 0.0, (braking * delta))
 	
-	jump()
-	resetJumpCount()
+	movement(delta)
 	
 	move_and_slide()
 
@@ -55,15 +42,27 @@ func _physics_process(delta: float) -> void:
 func _ready() -> void:
 	GameManager.setPlayer(self)
 
+func movement(delta: float):
+	move_input = Input.get_axis("move_left", "move_right")
+	
+	if move_input != 0:
+		velocity.x = lerp(velocity.x, (move_input * move_speed), (acceleration * delta))
+	else:
+		velocity.x = lerp(velocity.x, 0.0, (braking * delta))
+		
+	jump()
+	resetJumpCount()
 
 func manage_animation():
+	
+	flipSprite()
+	
 	if not is_on_floor():
 		sprite.play("jump")
 	elif move_input != 0:
 		sprite.play("walk")
 	else:
 		sprite.play("idle")
-
 
 func take_damage(amount: int):
 	health -= amount
@@ -72,7 +71,6 @@ func take_damage(amount: int):
 	playAudio(Audio.take_damage_sfx, Audio.damageVol)
 	if health <= 0:
 		GameManager.call_deferred("game_over")
-
 
 func increaseJumpCount():
 	jump_count += 1
@@ -97,14 +95,16 @@ func increase_score(amount: int):
 	OnUpdateScore.emit(GameManager.score)
 	playAudio(Audio.coin_sfx, Audio.coinVol)
 
-
 func playAudio(stream: AudioStream, volume: float):
 	%AudioStreamPlayer.stream = stream
 	%AudioStreamPlayer.volume_db = volume
 	%AudioStreamPlayer.play()
 
-
 func damage_flash():
 	sprite.modulate = Color.RED
 	await get_tree().create_timer(0.05).timeout
 	sprite.modulate = Color.WHITE
+
+func flipSprite():
+	if velocity.x != 0:
+		sprite.flip_h = velocity.x < 0

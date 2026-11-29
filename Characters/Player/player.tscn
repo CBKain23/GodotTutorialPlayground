@@ -48,6 +48,7 @@ scale = Vector2(0.7, 0.7)
 collision_layer = 2
 collision_mask = 4
 script = ExtResource("1_xf5fp")
+health = 8
 
 [node name="PlayerSprite" type="AnimatedSprite2D" parent="." unique_id=44813521]
 unique_name_in_owner = true
