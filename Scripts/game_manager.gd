@@ -4,6 +4,8 @@ var score: int = 0
 
 var scene_to_load: PackedScene = load("uid://c7hck0urcu2cc")
 
+var mainmenu : PackedScene = load("uid://dfwjyyy2lj3y4")
+
 var player: CharacterBody2D = null
 
 var playerHealth: int = 5
