@@ -4,7 +4,7 @@ signal OnUpdateHealth(health: int)
 signal OnUpdateScore(score: int)
 
 ##The Player's Top Movement Speed
-@export var move_speed: float = 500.0
+@export var max_move_speed: float = 500.0
 
 ##How fast the player reaches top speeds.
 @export var acceleration: float = 100.0
@@ -46,7 +46,7 @@ func movement(delta: float):
 	move_input = Input.get_axis("move_left", "move_right")
 	
 	if move_input != 0:
-		velocity.x = lerp(velocity.x, (move_input * move_speed), (acceleration * delta))
+		velocity.x = lerp(velocity.x, (move_input * max_move_speed), (acceleration * delta))
 	else:
 		velocity.x = lerp(velocity.x, 0.0, (braking * delta))
 		
