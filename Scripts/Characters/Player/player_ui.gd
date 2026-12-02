@@ -11,6 +11,9 @@ var hearts : Array = []
 
 func _ready() -> void:
 	
+	if not player.is_in_group("Player"):
+		return
+	
 	setPlayerHealth()
 	
 	player.OnUpdateHealth.connect(_update_hearts)
