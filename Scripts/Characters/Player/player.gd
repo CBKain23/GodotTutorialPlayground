@@ -45,11 +45,12 @@ func _ready() -> void:
 func movement(delta: float):
 	move_input = Input.get_axis("move_left", "move_right")
 	
+	# This is a great way to simplify how the player should move
 	if move_input != 0:
 		velocity.x = lerp(velocity.x, (move_input * max_move_speed), (acceleration * delta))
 	else:
 		velocity.x = lerp(velocity.x, 0.0, (braking * delta))
-		
+	
 	jump()
 	resetJumpCount()
 
