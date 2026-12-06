@@ -28,6 +28,9 @@ var move_input: float
 
 @onready var audio: AudioStreamPlayer = %AudioStreamPlayer
 
+@onready var gravity : Node = %Gravity
+
+#@export_range(1.0, 1.9) var playerGravity : float = gravity.weight
 
 func _process(delta: float) -> void:
 	manage_animation()
@@ -109,3 +112,16 @@ func damage_flash():
 func flipSprite():
 	if velocity.x != 0:
 		sprite.flip_h = velocity.x < 0
+
+
+func _on_hurt_box_area_shape_entered(area_rid: RID, area: Area2D, area_shape_index: int, local_shape_index: int) -> void:
+	
+	pass
+
+
+func _on_hurt_box_area_entered(area: Area2D) -> void:
+	#if not area.is_in_group("Enemy"):
+		#return
+	#
+	#take_damage(1)
+	pass

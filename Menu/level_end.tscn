@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://dv22kr0y03tch"]
+
+[ext_resource type="Script" uid="uid://caer6pxgntnbc" path="res://Scripts/Menu/level_end.gd" id="1_7s6xj"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_rbh55"]
+font_size = 67
+outline_size = 15
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 15
+shadow_color = Color(0, 0, 0, 0.49411765)
+shadow_offset = Vector2(3.54, 6.135)
+
+[node name="LevelEnd" type="CanvasLayer" unique_id=1950689508]
+script = ExtResource("1_7s6xj")
+
+[node name="LevelCompleteText" type="Label" parent="." unique_id=1574588650]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -254.0
+offset_top = 120.0
+offset_right = 261.0
+offset_bottom = 212.0
+grow_horizontal = 2
+text = "Level Complete!"
+label_settings = SubResource("LabelSettings_rbh55")
+
+[node name="ExitGameButton" type="Button" parent="." unique_id=1185126849]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -134.0
+offset_top = -108.0
+offset_right = 125.5
+offset_bottom = -37.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 45
+text = "Exit Game"
+
+[connection signal="pressed" from="ExitGameButton" to="." method="_on_exit_game_button_pressed"]

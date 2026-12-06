@@ -7,6 +7,8 @@ extends Area2D
 @onready var start_pos : Vector2 = global_position
 @onready var target_pos : Vector2 = global_position + move_direction
 
+@export var enemy_damage : int = 1
+
 func _physics_process(delta: float) -> void:
 	global_position = global_position.move_toward(target_pos, move_speed * delta)
 	
@@ -23,3 +25,8 @@ func _on_body_entered(body: Node2D) -> void:
 	
 	print("Oh! I got hit!")
 	body.take_damage(1)
+
+
+func _on_area_shape_entered(area_rid: RID, area: Area2D, area_shape_index: int, local_shape_index: int) -> void:
+	if not area.is_in_group("Player"):
+		return

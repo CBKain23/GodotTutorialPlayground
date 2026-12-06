@@ -18,7 +18,7 @@ sources/0 = SubResource("TileSetScenesCollectionSource_3o0bi")
 
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=1013502835]
 texture_filter = 1
-scroll_scale = Vector2(0.2, 0.2)
+scroll_scale = Vector2(0.2, 0)
 repeat_size = Vector2(1520, 0)
 repeat_times = 3
 
@@ -56,17 +56,17 @@ move_speed = 100.0
 [node name="EndFlag" parent="." unique_id=850257396 instance=ExtResource("6_oenlu")]
 position = Vector2(2896, 512)
 
-[connection signal="body_entered" from="Layers/CoinTileLayer/@Area2D@40468" to="Layers/CoinTileLayer/@Area2D@40468" method="_on_body_entered"]
-[connection signal="body_entered" from="Layers/CoinTileLayer/@Area2D@40469" to="Layers/CoinTileLayer/@Area2D@40469" method="_on_body_entered"]
-[connection signal="body_entered" from="Layers/CoinTileLayer/@Area2D@40470" to="Layers/CoinTileLayer/@Area2D@40470" method="_on_body_entered"]
-[connection signal="body_entered" from="Layers/CoinTileLayer/@Area2D@40471" to="Layers/CoinTileLayer/@Area2D@40471" method="_on_body_entered"]
-[connection signal="body_entered" from="Layers/CoinTileLayer/@Area2D@40472" to="Layers/CoinTileLayer/@Area2D@40472" method="_on_body_entered"]
-[connection signal="body_entered" from="Layers/CoinTileLayer/@Area2D@40473" to="Layers/CoinTileLayer/@Area2D@40473" method="_on_body_entered"]
-[connection signal="body_entered" from="Layers/CoinTileLayer/@Area2D@40474" to="Layers/CoinTileLayer/@Area2D@40474" method="_on_body_entered"]
-[connection signal="body_entered" from="Layers/CoinTileLayer/@Area2D@40475" to="Layers/CoinTileLayer/@Area2D@40475" method="_on_body_entered"]
-[connection signal="body_entered" from="Layers/CoinTileLayer/@Area2D@40476" to="Layers/CoinTileLayer/@Area2D@40476" method="_on_body_entered"]
-[connection signal="body_entered" from="Layers/CoinTileLayer/@Area2D@40477" to="Layers/CoinTileLayer/@Area2D@40477" method="_on_body_entered"]
-[connection signal="body_entered" from="Layers/CoinTileLayer/@Area2D@40478" to="Layers/CoinTileLayer/@Area2D@40478" method="_on_body_entered"]
-[connection signal="body_entered" from="Layers/CoinTileLayer/@Area2D@40479" to="Layers/CoinTileLayer/@Area2D@40479" method="_on_body_entered"]
-[connection signal="body_entered" from="Layers/CoinTileLayer/@Area2D@40480" to="Layers/CoinTileLayer/@Area2D@40480" method="_on_body_entered"]
-[connection signal="body_entered" from="Layers/CoinTileLayer/@Area2D@40481" to="Layers/CoinTileLayer/@Area2D@40481" method="_on_body_entered"]
+[connection signal="body_entered" from="Layers/CoinTileLayer/Coin" to="Layers/CoinTileLayer/Coin" method="_on_body_entered"]
+[connection signal="body_entered" from="Layers/CoinTileLayer/@Area2D@74434" to="Layers/CoinTileLayer/@Area2D@74434" method="_on_body_entered"]
+[connection signal="body_entered" from="Layers/CoinTileLayer/@Area2D@74435" to="Layers/CoinTileLayer/@Area2D@74435" method="_on_body_entered"]
+[connection signal="body_entered" from="Layers/CoinTileLayer/@Area2D@74436" to="Layers/CoinTileLayer/@Area2D@74436" method="_on_body_entered"]
+[connection signal="body_entered" from="Layers/CoinTileLayer/@Area2D@74437" to="Layers/CoinTileLayer/@Area2D@74437" method="_on_body_entered"]
+[connection signal="body_entered" from="Layers/CoinTileLayer/@Area2D@74438" to="Layers/CoinTileLayer/@Area2D@74438" method="_on_body_entered"]
+[connection signal="body_entered" from="Layers/CoinTileLayer/@Area2D@74439" to="Layers/CoinTileLayer/@Area2D@74439" method="_on_body_entered"]
+[connection signal="body_entered" from="Layers/CoinTileLayer/@Area2D@74440" to="Layers/CoinTileLayer/@Area2D@74440" method="_on_body_entered"]
+[connection signal="body_entered" from="Layers/CoinTileLayer/@Area2D@74441" to="Layers/CoinTileLayer/@Area2D@74441" method="_on_body_entered"]
+[connection signal="body_entered" from="Layers/CoinTileLayer/@Area2D@74442" to="Layers/CoinTileLayer/@Area2D@74442" method="_on_body_entered"]
+[connection signal="body_entered" from="Layers/CoinTileLayer/@Area2D@74443" to="Layers/CoinTileLayer/@Area2D@74443" method="_on_body_entered"]
+[connection signal="body_entered" from="Layers/CoinTileLayer/@Area2D@74444" to="Layers/CoinTileLayer/@Area2D@74444" method="_on_body_entered"]
+[connection signal="body_entered" from="Layers/CoinTileLayer/@Area2D@74445" to="Layers/CoinTileLayer/@Area2D@74445" method="_on_body_entered"]
+[connection signal="body_entered" from="Layers/CoinTileLayer/@Area2D@74446" to="Layers/CoinTileLayer/@Area2D@74446" method="_on_body_entered"]

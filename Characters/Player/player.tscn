@@ -39,9 +39,12 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_nfnr1"]
-radius = 56.0
-height = 192.0
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3q0p6"]
+radius = 45.71427
+height = 182.85713
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_j5k2y"]
+radius = 34.285713
 
 [node name="Player" type="CharacterBody2D" unique_id=1574511499 groups=["Player"]]
 scale = Vector2(0.7, 0.7)
@@ -57,9 +60,16 @@ animation = &"idle"
 frame_progress = 0.21655068
 offset = Vector2(0, -93.835)
 
-[node name="PlayerCollision" type="CollisionShape2D" parent="." unique_id=2101573176]
-position = Vector2(0, -96)
-shape = SubResource("CapsuleShape2D_nfnr1")
+[node name="HurtBox" type="Area2D" parent="." unique_id=1411196050]
+
+[node name="HurtCollision" type="CollisionShape2D" parent="HurtBox" unique_id=1384824893]
+position = Vector2(0, -91.42857)
+shape = SubResource("CapsuleShape2D_3q0p6")
+debug_color = Color(1, 0, 0, 0.42352942)
+
+[node name="GroundCollision" type="CollisionShape2D" parent="." unique_id=2101573176]
+position = Vector2(0, -34.285713)
+shape = SubResource("CircleShape2D_j5k2y")
 
 [node name="PlayerCamera" type="Camera2D" parent="." unique_id=214166694]
 unique_name_in_owner = true
@@ -78,5 +88,9 @@ root_node = NodePath("../AudioStreamPlayer")
 player = NodePath("..")
 
 [node name="Gravity" parent="." unique_id=1086284823 node_paths=PackedStringArray("body") instance=ExtResource("8_klx3t")]
+unique_name_in_owner = true
 body = NodePath("..")
 weight = 1.5
+
+[connection signal="area_entered" from="HurtBox" to="." method="_on_hurt_box_area_entered"]
+[connection signal="area_shape_entered" from="HurtBox" to="." method="_on_hurt_box_area_shape_entered"]
