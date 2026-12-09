@@ -8,7 +8,7 @@ var mainmenu : PackedScene = load("uid://dfwjyyy2lj3y4")
 
 var levelend : PackedScene = load("uid://dv22kr0y03tch")
 
-var player: CharacterBody2D = null
+var player: Player = null
 
 var playerHealth: int = 5
 

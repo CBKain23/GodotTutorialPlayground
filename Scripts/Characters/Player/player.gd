@@ -1,4 +1,4 @@
-extends CharacterBody2D
+class_name Player extends CharacterBody2D
 
 signal OnUpdateHealth(health: int)
 signal OnUpdateScore(score: int)
@@ -113,15 +113,9 @@ func flipSprite():
 	if velocity.x != 0:
 		sprite.flip_h = velocity.x < 0
 
-
-func _on_hurt_box_area_shape_entered(area_rid: RID, area: Area2D, area_shape_index: int, local_shape_index: int) -> void:
-	
-	pass
-
-
 func _on_hurt_box_area_entered(area: Area2D) -> void:
-	#if not area.is_in_group("Enemy"):
-		#return
-	#
-	#take_damage(1)
-	pass
+	if not area.is_in_group("Enemy"):
+		return
+	
+	
+	take_damage(1)

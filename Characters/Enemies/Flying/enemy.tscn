@@ -19,23 +19,34 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_nfnr1"]
-radius = 56.568542
+radius = 36.92308
 
-[node name="Enemy" type="Area2D" unique_id=1200585851 groups=["Enemy"]]
+[sub_resource type="CircleShape2D" id="CircleShape2D_l3ymf"]
+radius = 24.663418
+
+[node name="Enemy" type="CharacterBody2D" unique_id=1657997830 groups=["Enemy"]]
 scale = Vector2(0.65, 0.65)
 collision_layer = 8
 collision_mask = 2
 script = ExtResource("1_lrrfw")
 
-[node name="EnemySprite" type="AnimatedSprite2D" parent="." unique_id=1932859211]
+[node name="HitBox" type="Area2D" parent="." unique_id=950841647 groups=["Enemy"]]
+collision_layer = 8
+collision_mask = 2
+
+[node name="EnemySprite" type="AnimatedSprite2D" parent="HitBox" unique_id=1932859211]
 sprite_frames = SubResource("SpriteFrames_nfnr1")
 animation = &"idle"
 autoplay = "idle"
 frame = 1
 frame_progress = 0.4375733
 
-[node name="EnemyCollision" type="CollisionShape2D" parent="." unique_id=31903577]
+[node name="HitCollision" type="CollisionShape2D" parent="HitBox" unique_id=31903577]
 shape = SubResource("CircleShape2D_nfnr1")
+debug_color = Color(0.99607843, 0, 0, 0.22745098)
 
-[connection signal="area_shape_entered" from="." to="." method="_on_area_shape_entered"]
-[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[node name="EnemyCollision" type="CollisionShape2D" parent="." unique_id=1337826935]
+position = Vector2(0, 6.1538463)
+shape = SubResource("CircleShape2D_l3ymf")
+
+[connection signal="body_entered" from="HitBox" to="." method="_on_hit_box_body_entered"]

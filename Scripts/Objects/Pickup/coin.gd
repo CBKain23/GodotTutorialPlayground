@@ -20,10 +20,18 @@ func _physics_process(delta: float) -> void:
 	global_position.y = start_pos.y - y_pos
 
 
-func _on_body_entered(body: Node2D) -> void:
-	if not body.is_in_group("Player"):
+#func _on_body_entered(body: Node2D) -> void:
+	#if not body.is_in_group("Player"):
+		#return
+		#
+	#
+	#body.increase_score(1)
+	#queue_free()
+
+
+func _on_area_entered(area: Area2D) -> void:
+	if not area.is_in_group("Player"):
 		return
-		
 	
-	body.increase_score(1)
+	GameManager.getPlayer().increase_score(1)
 	queue_free()
