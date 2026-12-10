@@ -7,7 +7,7 @@ var hearts : Array = []
 
 @onready var score_text : Label = %ScoreText
 
-@export var player : CharacterBody2D
+@export var player : Player
 
 func _ready() -> void:
 	

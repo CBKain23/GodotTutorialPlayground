@@ -49,7 +49,7 @@ radius = 125.74674
 [sub_resource type="CircleShape2D" id="CircleShape2D_j5k2y"]
 radius = 34.285713
 
-[node name="Player" type="CharacterBody2D" unique_id=1574511499 groups=["Player"]]
+[node name="Player" type="CharacterBody2D" unique_id=1574511499]
 scale = Vector2(0.7, 0.7)
 collision_layer = 2
 collision_mask = 4
@@ -63,7 +63,7 @@ animation = &"idle"
 frame_progress = 0.21655068
 offset = Vector2(0, -93.835)
 
-[node name="HurtBox" type="Area2D" parent="." unique_id=1411196050 groups=["Player"]]
+[node name="HurtBox" type="Area2D" parent="." unique_id=1411196050]
 collision_layer = 2
 collision_mask = 8
 
@@ -72,7 +72,7 @@ position = Vector2(0, -91.42857)
 shape = SubResource("CapsuleShape2D_3q0p6")
 debug_color = Color(1, 0, 0, 0.42352942)
 
-[node name="CollectibleBox" type="Area2D" parent="." unique_id=1037534095 groups=["Player"]]
+[node name="CollectibleBox" type="Area2D" parent="." unique_id=1037534095]
 collision_layer = 2
 collision_mask = 16
 

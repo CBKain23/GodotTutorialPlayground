@@ -114,8 +114,8 @@ func flipSprite():
 		sprite.flip_h = velocity.x < 0
 
 func _on_hurt_box_area_entered(area: Area2D) -> void:
-	if not area.is_in_group("Enemy"):
-		return
+	#if not area.is_in_group("Enemy"):
+		#return
 	
 	
 	take_damage(1)

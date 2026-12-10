@@ -55,18 +55,3 @@ move_speed = 100.0
 
 [node name="EndFlag" parent="." unique_id=850257396 instance=ExtResource("6_oenlu")]
 position = Vector2(2896, 512)
-
-[connection signal="body_entered" from="Layers/CoinTileLayer/Coin" to="Layers/CoinTileLayer/Coin" method="_on_body_entered"]
-[connection signal="body_entered" from="Layers/CoinTileLayer/@Area2D@34661" to="Layers/CoinTileLayer/@Area2D@34661" method="_on_body_entered"]
-[connection signal="body_entered" from="Layers/CoinTileLayer/@Area2D@34662" to="Layers/CoinTileLayer/@Area2D@34662" method="_on_body_entered"]
-[connection signal="body_entered" from="Layers/CoinTileLayer/@Area2D@34663" to="Layers/CoinTileLayer/@Area2D@34663" method="_on_body_entered"]
-[connection signal="body_entered" from="Layers/CoinTileLayer/@Area2D@34664" to="Layers/CoinTileLayer/@Area2D@34664" method="_on_body_entered"]
-[connection signal="body_entered" from="Layers/CoinTileLayer/@Area2D@34665" to="Layers/CoinTileLayer/@Area2D@34665" method="_on_body_entered"]
-[connection signal="body_entered" from="Layers/CoinTileLayer/@Area2D@34666" to="Layers/CoinTileLayer/@Area2D@34666" method="_on_body_entered"]
-[connection signal="body_entered" from="Layers/CoinTileLayer/@Area2D@34667" to="Layers/CoinTileLayer/@Area2D@34667" method="_on_body_entered"]
-[connection signal="body_entered" from="Layers/CoinTileLayer/@Area2D@34668" to="Layers/CoinTileLayer/@Area2D@34668" method="_on_body_entered"]
-[connection signal="body_entered" from="Layers/CoinTileLayer/@Area2D@34669" to="Layers/CoinTileLayer/@Area2D@34669" method="_on_body_entered"]
-[connection signal="body_entered" from="Layers/CoinTileLayer/@Area2D@34670" to="Layers/CoinTileLayer/@Area2D@34670" method="_on_body_entered"]
-[connection signal="body_entered" from="Layers/CoinTileLayer/@Area2D@34671" to="Layers/CoinTileLayer/@Area2D@34671" method="_on_body_entered"]
-[connection signal="body_entered" from="Layers/CoinTileLayer/@Area2D@34672" to="Layers/CoinTileLayer/@Area2D@34672" method="_on_body_entered"]
-[connection signal="body_entered" from="Layers/CoinTileLayer/@Area2D@34673" to="Layers/CoinTileLayer/@Area2D@34673" method="_on_body_entered"]

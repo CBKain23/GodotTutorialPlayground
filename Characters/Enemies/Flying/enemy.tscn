@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://i6w3daheldue"]
 
 [ext_resource type="Texture2D" uid="uid://b2025lwem1k3v" path="res://Assets/Images/Characters/Enemies/Flying/fly.png" id="1_64eqq"]
-[ext_resource type="Script" uid="uid://cy33w5552cgnn" path="res://Scripts/Characters/Enemies/Flying/enemy.gd" id="1_lrrfw"]
+[ext_resource type="Script" uid="uid://cy33w5552cgnn" path="res://Scripts/Characters/Enemies/Flying/flyingEnemy.gd" id="1_lrrfw"]
 [ext_resource type="Texture2D" uid="uid://bx1jdcjdrjeov" path="res://Assets/Images/Characters/Enemies/Flying/fly_dead.png" id="2_lrrfw"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_nfnr1"]
@@ -24,13 +24,13 @@ radius = 36.92308
 [sub_resource type="CircleShape2D" id="CircleShape2D_l3ymf"]
 radius = 24.663418
 
-[node name="Enemy" type="CharacterBody2D" unique_id=1657997830 groups=["Enemy"]]
+[node name="Enemy" type="CharacterBody2D" unique_id=1657997830]
 scale = Vector2(0.65, 0.65)
 collision_layer = 8
 collision_mask = 2
 script = ExtResource("1_lrrfw")
 
-[node name="HitBox" type="Area2D" parent="." unique_id=950841647 groups=["Enemy"]]
+[node name="HitBox" type="Area2D" parent="." unique_id=950841647]
 collision_layer = 8
 collision_mask = 2
 
