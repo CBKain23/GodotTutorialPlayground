@@ -12,6 +12,8 @@ signal OnUpdateScore(score: int)
 ##How much the player will slow down whenever they're not accelerating.
 @export var braking: float = 10.0
 
+@export var airMotion : float = 1.5
+
 @export var jump_force: float = 500.0
 
 var double_jump_force: float = jump_force * 0.8
@@ -26,7 +28,11 @@ var move_input: float
 
 @onready var sprite: AnimatedSprite2D = %PlayerSprite
 
-@onready var audio: AudioStreamPlayer = %AudioStreamPlayer
+@onready var hurt : AudioStreamPlayer = %Hurt
+
+@onready var collectible : AudioStreamPlayer = %Collectible
+
+@onready var playerSound : AudioStreamPlayer = %PlayerSound
 
 @onready var gravity : Node = %Gravity
 
@@ -51,6 +57,8 @@ func movement(delta: float):
 	# This is a great way to simplify how the player should move
 	if move_input != 0:
 		velocity.x = lerp(velocity.x, (move_input * max_move_speed), (acceleration * delta))
+	elif not is_on_floor():
+		velocity.x = lerp(velocity.x, 0.0, (airMotion * delta))
 	else:
 		velocity.x = lerp(velocity.x, 0.0, (braking * delta))
 	
@@ -72,7 +80,7 @@ func take_damage(amount: int):
 	health -= amount
 	OnUpdateHealth.emit(health)
 	damage_flash()
-	playAudio(Audio.take_damage_sfx, Audio.damageVol)
+	playAudio(hurt, Audio.take_damage_sfx)
 	if health <= 0:
 		GameManager.call_deferred("game_over")
 
@@ -90,19 +98,21 @@ func jump():
 
 	if (Input.is_action_just_pressed("jump") and not is_on_floor() and not jump_count >= double_jump_limit):
 		velocity.y = -double_jump_force
-		playAudio(Audio.doubleJumpSFX, Audio.jumpVol)
+		playAudio(playerSound, Audio.doubleJumpSFX)
 		jump_count += 1
 
 func increase_score(amount: int):
-	print("increase score by " + str(amount))
+	#print("increase score by " + str(amount))
 	GameManager.score += amount
 	OnUpdateScore.emit(GameManager.score)
-	playAudio(Audio.coin_sfx, Audio.coinVol)
+	playAudio(collectible, Audio.coin_sfx)
 
-func playAudio(stream: AudioStream, volume: float):
-	%AudioStreamPlayer.stream = stream
-	%AudioStreamPlayer.volume_db = volume
-	%AudioStreamPlayer.play()
+func playAudio(player : AudioStreamPlayer, stream: AudioStream):
+	
+	player.stream = stream
+	player.play()
+	
+	
 
 func damage_flash():
 	sprite.modulate = Color.RED
