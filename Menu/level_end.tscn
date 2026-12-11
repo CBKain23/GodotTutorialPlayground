@@ -25,6 +25,21 @@ grow_horizontal = 2
 text = "Level Complete!"
 label_settings = SubResource("LabelSettings_rbh55")
 
+[node name="ReturnToMainButton" type="Button" parent="." unique_id=640055137]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -240.0
+offset_top = -60.0
+offset_right = 240.0
+offset_bottom = 12.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 46
+text = "Return to Main Menu"
+
 [node name="ExitGameButton" type="Button" parent="." unique_id=1185126849]
 anchors_preset = 8
 anchor_left = 0.5
@@ -32,12 +47,13 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -134.0
-offset_top = -108.0
+offset_top = 52.0
 offset_right = 125.5
-offset_bottom = -37.0
+offset_bottom = 123.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 45
 text = "Exit Game"
 
+[connection signal="pressed" from="ReturnToMainButton" to="." method="_on_return_to_main_button_pressed"]
 [connection signal="pressed" from="ExitGameButton" to="." method="_on_exit_game_button_pressed"]

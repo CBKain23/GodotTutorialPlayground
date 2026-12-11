@@ -21,19 +21,3 @@ func _physics_process(delta: float) -> void:
 			target_pos = start_pos + move_direction
 		else:
 			target_pos = start_pos
-
-
-#func _on_body_entered(body: Node2D) -> void:
-	#if not body.is_in_group("Player"):
-		#return
-	#
-	#print("Oh! I got hit!")
-	#body.take_damage(1)
-
-
-#func _on_hit_box_body_entered(body: Node2D) -> void:
-	#if not body.is_in_group("Player"):
-		#return
-	#
-	#print("Oh! I just got hit!")
-	#body.take_damage(1)
