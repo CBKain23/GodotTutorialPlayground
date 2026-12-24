@@ -3,9 +3,9 @@
 [ext_resource type="TileSet" uid="uid://bvn0407rtuccc" path="res://Assets/Images/Tiles/TileSets/new_tile_set.tres" id="1_3vr47"]
 [ext_resource type="Texture2D" uid="uid://blsyyllu7xbpv" path="res://Assets/Images/Backgrounds/colored_grass.png" id="1_7mba1"]
 [ext_resource type="PackedScene" uid="uid://d01wfkus47uhl" path="res://Characters/Player/player.tscn" id="3_soq8b"]
-[ext_resource type="PackedScene" uid="uid://i6w3daheldue" path="res://Characters/Enemies/Flying/enemy.tscn" id="4_sppqt"]
 [ext_resource type="PackedScene" uid="uid://c7hck0urcu2cc" path="res://Objects/Pickup/coin.tscn" id="5_3o0bi"]
 [ext_resource type="PackedScene" uid="uid://4eylshtuxfci" path="res://Objects/end_flag.tscn" id="6_oenlu"]
+[ext_resource type="PackedScene" uid="uid://u3unvl3aeieg" path="res://Characters/Enemies/Flying/flying_enemy.tscn" id="7_q8e8m"]
 
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_3o0bi"]
 scenes/1/scene = ExtResource("5_3o0bi")
@@ -13,6 +13,13 @@ scenes/1/scene = ExtResource("5_3o0bi")
 [sub_resource type="TileSet" id="TileSet_3q0p6"]
 tile_size = Vector2i(60, 60)
 sources/0 = SubResource("TileSetScenesCollectionSource_3o0bi")
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_oenlu"]
+scenes/1/scene = ExtResource("7_q8e8m")
+
+[sub_resource type="TileSet" id="TileSet_yl0vl"]
+tile_size = Vector2i(64, 64)
+sources/0 = SubResource("TileSetScenesCollectionSource_oenlu")
 
 [node name="Main" type="Node2D" unique_id=1956898016]
 
@@ -32,55 +39,58 @@ centered = false
 [node name="Layers" type="Node2D" parent="." unique_id=146031690]
 
 [node name="GroundTileLayer" type="TileMapLayer" parent="Layers" unique_id=1607620267]
-tile_map_data = PackedByteArray("AAACAAMAAAAAAAEAAAADAAMAAAAAAAEAAAAEAAMAAAAAAAEAAAAGAAMAAAAAAAEAAAAHAAMAAAAAAAEAAAAIAAMAAAAAAAEAAAAJAAMAAAAAAAEAAAAKAAMAAAAAAAEAAAANAAIAAAAAAAEAAAAOAAIAAAAAAAEAAAAPAAIAAAAAAAEAAAAQAAIAAAAAAAEAAAATAAQAAAAAAAEAAAAUAAQAAAAAAAEAAAAVAAQAAAAAAAEAAAAWAAQAAAAAAAEAAAA=")
+tile_map_data = PackedByteArray("AAACAAMAAAAAAAEAAAADAAMAAAAAAAEAAAAEAAMAAAAAAAEAAAAGAAMAAAAAAAEAAAAHAAMAAAAAAAEAAAAIAAMAAAAAAAEAAAAJAAMAAAAAAAEAAAAKAAMAAAAAAAEAAAANAAIAAAAAAAEAAAAOAAIAAAAAAAEAAAAPAAIAAAAAAAEAAAAQAAIAAAAAAAEAAAATAAQAAAAAAAEAAAAUAAQAAAAAAAEAAAAVAAQAAAAAAAEAAAAWAAQAAAAAAAEAAAASAAMAAAAAAAcAAAA=")
 tile_set = ExtResource("1_3vr47")
 
 [node name="CoinTileLayer" type="TileMapLayer" parent="Layers" unique_id=1475294777]
 tile_map_data = PackedByteArray("AAAIAAUAAAAAAAAAAQAKAAUAAAAAAAAAAQAOAAUAAAAAAAAAAQAQAAUAAAAAAAAAAQASAAQAAAAAAAAAAQAVAAQAAAAAAAAAAQAcAAMAAAAAAAAAAQAeAAMAAAAAAAAAAQAgAAMAAAAAAAAAAQAfAAMAAAAAAAAAAQAdAAMAAAAAAAAAAQAhAAMAAAAAAAAAAQAiAAMAAAAAAAAAAQAjAAMAAAAAAAAAAQA=")
 tile_set = SubResource("TileSet_3q0p6")
 
+[node name="EnemyTileLayer" type="TileMapLayer" parent="Layers" unique_id=565852443]
+tile_set = SubResource("TileSet_yl0vl")
+
 [node name="Player" parent="." unique_id=1574511499 instance=ExtResource("3_soq8b")]
 unique_name_in_owner = true
 position = Vector2(376, 384)
 
-[node name="Enemy" parent="." unique_id=1200585851 instance=ExtResource("4_sppqt")]
-position = Vector2(704.00006, 448.00003)
-move_direction = Vector2(0, -200)
-move_speed = 100.0
-
-[node name="Enemy2" parent="." unique_id=2141806814 instance=ExtResource("4_sppqt")]
-position = Vector2(1520, 400.00003)
-move_direction = Vector2(0, -200)
-move_speed = 100.0
-
 [node name="EndFlag" parent="." unique_id=850257396 instance=ExtResource("6_oenlu")]
 position = Vector2(2896, 512)
 
-[connection signal="area_entered" from="Layers/CoinTileLayer/@Area2D@35576" to="Layers/CoinTileLayer/@Area2D@35576" method="_on_area_entered"]
-[connection signal="body_entered" from="Layers/CoinTileLayer/@Area2D@35576" to="Layers/CoinTileLayer/@Area2D@35576" method="_on_body_entered"]
-[connection signal="area_entered" from="Layers/CoinTileLayer/@Area2D@35577" to="Layers/CoinTileLayer/@Area2D@35577" method="_on_area_entered"]
-[connection signal="body_entered" from="Layers/CoinTileLayer/@Area2D@35577" to="Layers/CoinTileLayer/@Area2D@35577" method="_on_body_entered"]
-[connection signal="area_entered" from="Layers/CoinTileLayer/@Area2D@35578" to="Layers/CoinTileLayer/@Area2D@35578" method="_on_area_entered"]
-[connection signal="body_entered" from="Layers/CoinTileLayer/@Area2D@35578" to="Layers/CoinTileLayer/@Area2D@35578" method="_on_body_entered"]
-[connection signal="area_entered" from="Layers/CoinTileLayer/@Area2D@35579" to="Layers/CoinTileLayer/@Area2D@35579" method="_on_area_entered"]
-[connection signal="body_entered" from="Layers/CoinTileLayer/@Area2D@35579" to="Layers/CoinTileLayer/@Area2D@35579" method="_on_body_entered"]
-[connection signal="area_entered" from="Layers/CoinTileLayer/@Area2D@35580" to="Layers/CoinTileLayer/@Area2D@35580" method="_on_area_entered"]
-[connection signal="body_entered" from="Layers/CoinTileLayer/@Area2D@35580" to="Layers/CoinTileLayer/@Area2D@35580" method="_on_body_entered"]
-[connection signal="area_entered" from="Layers/CoinTileLayer/@Area2D@35581" to="Layers/CoinTileLayer/@Area2D@35581" method="_on_area_entered"]
-[connection signal="body_entered" from="Layers/CoinTileLayer/@Area2D@35581" to="Layers/CoinTileLayer/@Area2D@35581" method="_on_body_entered"]
-[connection signal="area_entered" from="Layers/CoinTileLayer/@Area2D@35582" to="Layers/CoinTileLayer/@Area2D@35582" method="_on_area_entered"]
-[connection signal="body_entered" from="Layers/CoinTileLayer/@Area2D@35582" to="Layers/CoinTileLayer/@Area2D@35582" method="_on_body_entered"]
-[connection signal="area_entered" from="Layers/CoinTileLayer/@Area2D@35583" to="Layers/CoinTileLayer/@Area2D@35583" method="_on_area_entered"]
-[connection signal="body_entered" from="Layers/CoinTileLayer/@Area2D@35583" to="Layers/CoinTileLayer/@Area2D@35583" method="_on_body_entered"]
-[connection signal="area_entered" from="Layers/CoinTileLayer/@Area2D@35584" to="Layers/CoinTileLayer/@Area2D@35584" method="_on_area_entered"]
-[connection signal="body_entered" from="Layers/CoinTileLayer/@Area2D@35584" to="Layers/CoinTileLayer/@Area2D@35584" method="_on_body_entered"]
-[connection signal="area_entered" from="Layers/CoinTileLayer/@Area2D@35585" to="Layers/CoinTileLayer/@Area2D@35585" method="_on_area_entered"]
-[connection signal="body_entered" from="Layers/CoinTileLayer/@Area2D@35585" to="Layers/CoinTileLayer/@Area2D@35585" method="_on_body_entered"]
-[connection signal="area_entered" from="Layers/CoinTileLayer/@Area2D@35586" to="Layers/CoinTileLayer/@Area2D@35586" method="_on_area_entered"]
-[connection signal="body_entered" from="Layers/CoinTileLayer/@Area2D@35586" to="Layers/CoinTileLayer/@Area2D@35586" method="_on_body_entered"]
-[connection signal="area_entered" from="Layers/CoinTileLayer/@Area2D@35587" to="Layers/CoinTileLayer/@Area2D@35587" method="_on_area_entered"]
-[connection signal="body_entered" from="Layers/CoinTileLayer/@Area2D@35587" to="Layers/CoinTileLayer/@Area2D@35587" method="_on_body_entered"]
-[connection signal="area_entered" from="Layers/CoinTileLayer/@Area2D@35588" to="Layers/CoinTileLayer/@Area2D@35588" method="_on_area_entered"]
-[connection signal="body_entered" from="Layers/CoinTileLayer/@Area2D@35588" to="Layers/CoinTileLayer/@Area2D@35588" method="_on_body_entered"]
-[connection signal="area_entered" from="Layers/CoinTileLayer/@Area2D@35589" to="Layers/CoinTileLayer/@Area2D@35589" method="_on_area_entered"]
-[connection signal="body_entered" from="Layers/CoinTileLayer/@Area2D@35589" to="Layers/CoinTileLayer/@Area2D@35589" method="_on_body_entered"]
+[node name="FlyingEnemy" parent="." unique_id=1657997830 instance=ExtResource("7_q8e8m")]
+position = Vector2(704, 440.00006)
+move_direction = Vector2(0, -200)
+move_speed = 100.0
+
+[node name="FlyingEnemy2" parent="." unique_id=704269037 instance=ExtResource("7_q8e8m")]
+position = Vector2(1512.0001, 392)
+move_direction = Vector2(0, -200)
+move_speed = 100.0
+
+[connection signal="area_entered" from="Layers/CoinTileLayer/Coin" to="Layers/CoinTileLayer/Coin" method="_on_area_entered"]
+[connection signal="body_entered" from="Layers/CoinTileLayer/Coin" to="Layers/CoinTileLayer/Coin" method="_on_body_entered"]
+[connection signal="area_entered" from="Layers/CoinTileLayer/@Area2D@23340" to="Layers/CoinTileLayer/@Area2D@23340" method="_on_area_entered"]
+[connection signal="body_entered" from="Layers/CoinTileLayer/@Area2D@23340" to="Layers/CoinTileLayer/@Area2D@23340" method="_on_body_entered"]
+[connection signal="area_entered" from="Layers/CoinTileLayer/@Area2D@23341" to="Layers/CoinTileLayer/@Area2D@23341" method="_on_area_entered"]
+[connection signal="body_entered" from="Layers/CoinTileLayer/@Area2D@23341" to="Layers/CoinTileLayer/@Area2D@23341" method="_on_body_entered"]
+[connection signal="area_entered" from="Layers/CoinTileLayer/@Area2D@23342" to="Layers/CoinTileLayer/@Area2D@23342" method="_on_area_entered"]
+[connection signal="body_entered" from="Layers/CoinTileLayer/@Area2D@23342" to="Layers/CoinTileLayer/@Area2D@23342" method="_on_body_entered"]
+[connection signal="area_entered" from="Layers/CoinTileLayer/@Area2D@23343" to="Layers/CoinTileLayer/@Area2D@23343" method="_on_area_entered"]
+[connection signal="body_entered" from="Layers/CoinTileLayer/@Area2D@23343" to="Layers/CoinTileLayer/@Area2D@23343" method="_on_body_entered"]
+[connection signal="area_entered" from="Layers/CoinTileLayer/@Area2D@23344" to="Layers/CoinTileLayer/@Area2D@23344" method="_on_area_entered"]
+[connection signal="body_entered" from="Layers/CoinTileLayer/@Area2D@23344" to="Layers/CoinTileLayer/@Area2D@23344" method="_on_body_entered"]
+[connection signal="area_entered" from="Layers/CoinTileLayer/@Area2D@23345" to="Layers/CoinTileLayer/@Area2D@23345" method="_on_area_entered"]
+[connection signal="body_entered" from="Layers/CoinTileLayer/@Area2D@23345" to="Layers/CoinTileLayer/@Area2D@23345" method="_on_body_entered"]
+[connection signal="area_entered" from="Layers/CoinTileLayer/@Area2D@23346" to="Layers/CoinTileLayer/@Area2D@23346" method="_on_area_entered"]
+[connection signal="body_entered" from="Layers/CoinTileLayer/@Area2D@23346" to="Layers/CoinTileLayer/@Area2D@23346" method="_on_body_entered"]
+[connection signal="area_entered" from="Layers/CoinTileLayer/@Area2D@23347" to="Layers/CoinTileLayer/@Area2D@23347" method="_on_area_entered"]
+[connection signal="body_entered" from="Layers/CoinTileLayer/@Area2D@23347" to="Layers/CoinTileLayer/@Area2D@23347" method="_on_body_entered"]
+[connection signal="area_entered" from="Layers/CoinTileLayer/@Area2D@23348" to="Layers/CoinTileLayer/@Area2D@23348" method="_on_area_entered"]
+[connection signal="body_entered" from="Layers/CoinTileLayer/@Area2D@23348" to="Layers/CoinTileLayer/@Area2D@23348" method="_on_body_entered"]
+[connection signal="area_entered" from="Layers/CoinTileLayer/@Area2D@23349" to="Layers/CoinTileLayer/@Area2D@23349" method="_on_area_entered"]
+[connection signal="body_entered" from="Layers/CoinTileLayer/@Area2D@23349" to="Layers/CoinTileLayer/@Area2D@23349" method="_on_body_entered"]
+[connection signal="area_entered" from="Layers/CoinTileLayer/@Area2D@23350" to="Layers/CoinTileLayer/@Area2D@23350" method="_on_area_entered"]
+[connection signal="body_entered" from="Layers/CoinTileLayer/@Area2D@23350" to="Layers/CoinTileLayer/@Area2D@23350" method="_on_body_entered"]
+[connection signal="area_entered" from="Layers/CoinTileLayer/@Area2D@23351" to="Layers/CoinTileLayer/@Area2D@23351" method="_on_area_entered"]
+[connection signal="body_entered" from="Layers/CoinTileLayer/@Area2D@23351" to="Layers/CoinTileLayer/@Area2D@23351" method="_on_body_entered"]
+[connection signal="area_entered" from="Layers/CoinTileLayer/@Area2D@23352" to="Layers/CoinTileLayer/@Area2D@23352" method="_on_area_entered"]
+[connection signal="body_entered" from="Layers/CoinTileLayer/@Area2D@23352" to="Layers/CoinTileLayer/@Area2D@23352" method="_on_body_entered"]

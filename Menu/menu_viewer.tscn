@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://cwcsbyt7q0kiy"]
 
 [ext_resource type="Script" uid="uid://1uqmptmjcv68" path="res://Scripts/Menu/menu_viewer.gd" id="1_1kmu5"]
+[ext_resource type="PackedScene" uid="uid://dfwjyyy2lj3y4" path="res://Menu/main_menu.tscn" id="2_vrg6l"]
+[ext_resource type="PackedScene" uid="uid://dv22kr0y03tch" path="res://Menu/level_end.tscn" id="3_xh6ce"]
 
 [node name="MenuViewer" type="Control" unique_id=917665277]
 layout_mode = 3
@@ -10,3 +12,5 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_1kmu5")
+mainMenu = ExtResource("2_vrg6l")
+levelEnd = ExtResource("3_xh6ce")

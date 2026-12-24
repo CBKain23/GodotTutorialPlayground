@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://dwrpmtj0mawui"]
+
+[ext_resource type="Script" uid="uid://cjkb2oht7ljtb" path="res://Scripts/Menu/pause_menu.gd" id="1_7o4d0"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_b6au2"]
+font_size = 52
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=2046788368]
+process_mode = 2
+layer = 10
+script = ExtResource("1_7o4d0")
+
+[node name="BackgroundLightGray" type="ColorRect" parent="." unique_id=721714510]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.52156866, 0.52156866, 0.52156866, 0.45490196)
+
+[node name="PauseTitle" type="Label" parent="." unique_id=1248777185]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -47.5
+offset_top = 136.0
+offset_right = 47.5
+offset_bottom = 159.0
+grow_horizontal = 2
+size_flags_horizontal = 0
+text = "Pause Menu"
+label_settings = SubResource("LabelSettings_b6au2")
+
+[node name="ReturnToGameButton" type="Button" parent="." unique_id=2135536073]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -65.5
+offset_top = -15.5
+offset_right = 65.5
+offset_bottom = 15.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 42
+text = "Return to Game"
+
+[node name="ReturnToMainMenuButton" type="Button" parent="." unique_id=549362171]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -86.5
+offset_top = 100.0
+offset_right = 86.5
+offset_bottom = 131.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 42
+text = "Return to Main Menu"
+
+[connection signal="pressed" from="ReturnToGameButton" to="." method="_on_return_to_game_button_pressed"]
+[connection signal="pressed" from="ReturnToMainMenuButton" to="." method="_on_return_to_main_menu_button_pressed"]

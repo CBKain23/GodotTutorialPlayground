@@ -1,7 +1,7 @@
 extends Control
 
-@onready var mainMenu : PackedScene = load("uid://dfwjyyy2lj3y4")
-@onready var levelEnd : PackedScene = load("uid://dv22kr0y03tch")
+@export var mainMenu : PackedScene
+@export var levelEnd : PackedScene
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

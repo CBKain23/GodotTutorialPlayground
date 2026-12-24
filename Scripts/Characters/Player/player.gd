@@ -36,10 +36,10 @@ var move_input: float
 
 @onready var gravity : Node = %Gravity
 
-#@export_range(1.0, 1.9) var playerGravity : float = gravity.weight
 
 func _process(delta: float) -> void:
 	manage_animation()
+	
 
 func _physics_process(delta: float) -> void:
 	
@@ -49,7 +49,9 @@ func _physics_process(delta: float) -> void:
 
 
 func _ready() -> void:
+	
 	GameManager.setPlayer(self)
+	GameManager.isPlayerReady = true
 
 func movement(delta: float):
 	move_input = Input.get_axis("move_left", "move_right")
@@ -111,8 +113,6 @@ func playAudio(player : AudioStreamPlayer, stream: AudioStream):
 	
 	player.stream = stream
 	player.play()
-	
-	
 
 func damage_flash():
 	sprite.modulate = Color.RED
